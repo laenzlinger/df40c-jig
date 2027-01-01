@@ -35,7 +35,7 @@ Parts that are in the way of the jig are soldered afterwards, such as the batter
 | Parameter | Value |
 |---|---|
 | Connector | DF40C-100DS-0.4V, 33.92 mm apart |
-| Pins | 1.5 mm stainless steel |
+| Pins | 1.5 mm stainless steel, tolerance h6 (1.494 to 1.500 mm) |
 | Holes in the carrier board | 1.6 mm, unplated |
 | Position of the holes, from the middle between the connectors | (+12.5, -21.0) and (-12.5, +21.0) mm, Y down |
 | Thickness of the jig | 1.0 mm |
@@ -44,9 +44,9 @@ The first draft has three variants, because the connector body (3.38 mm +/- 0.2)
 
 | Slot width | Pin hole in the jig |
 |---|---|
-| 3.48 mm | 1.45 mm |
-| 3.58 mm | 1.50 mm |
-| 3.68 mm | 1.55 mm |
+| 3.48 mm | 1.50 mm |
+| 3.58 mm | 1.55 mm |
+| 3.68 mm | 1.60 mm |
 
 ## Carrier boards
 
@@ -71,7 +71,7 @@ make gerber   # manufacturing files in out/
 
 **First draft, not ordered or tested yet.**
 
-- [ ] Measure the pins and the width of a real connector, then adjust the variants
+- [ ] Measure the width of a real connector, then adjust the variants
 - [ ] Order the jig. The three variants are separate pieces in one file
 - [ ] Try it on a carrier board with the holes
 

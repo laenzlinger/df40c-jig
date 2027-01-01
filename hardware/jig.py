@@ -20,7 +20,7 @@ PIN = (12.5, -21.0)  # first pin, the second one is point-symmetric
 ROUTER = 0.5  # radius of the milling tool
 
 # Variants: play of the connector in its slot, pin hole in the jig
-VARIANTS = [(0.1, 1.45), (0.2, 1.50), (0.3, 1.55)]
+VARIANTS = [(0.1, 1.50), (0.2, 1.55), (0.3, 1.60)]
 
 
 def outline(play):
