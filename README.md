@@ -8,53 +8,72 @@ The DF40C 100-pin connector (0.4mm pitch) is extremely difficult to align during
 
 ## Solution
 
-A thin FR4 jig PCB with precision-routed slots that constrain the connector body. Press-fit dowel pins register the jig to the carrier board via tooling holes, providing repeatable ±0.075mm placement accuracy.
+A thin FR4 board with two slots that guide the connector bodies. Two steel pins align it with the carrier board.
 
-![Concept sketch](docs/df40c-jig-sketch.svg)
+![Jig](docs/jig.png)
+
+It is meant for everyone who builds a board by hand or with a simple placement machine.
 
 ## How It Works
 
-1. Stencil solder paste onto the carrier board (all pads)
-2. Drop the jig onto the carrier — dowel pins locate into tooling holes
-3. Drop DF40C connectors into the routed slots
-4. Place all other components
-5. Reflow with jig in place
-6. Remove jig after cooldown
+1. Print the solder paste onto the carrier board
+2. Put the jig onto the carrier board and push the two pins through both
+3. Drop the connectors into the slots
+4. Check the position with a magnifier, and nudge the connectors if needed
+5. Place the other components and solder with the jig in place
+6. Remove the jig after cooldown
 
-## Design Principles
+Parts that are in the way of the jig are soldered afterwards, such as the battery holder on Granit.
 
-- **2 diagonal dowel pins** — constrains position and rotation without over-constraining
-- **Press-fit pins in jig** (hole = pin Ø − 0.05mm) — permanent, no soldering
-- **Clearance holes on carrier** (hole = pin Ø + 0.05mm NPTH) — jig slides on/off freely
-- **Slot width = connector body width** — constrains lateral movement
-- **Open short ends** — full visibility of pins and pads
-- **Relief cutouts** — clearance for nearby components
-- **FR4 jig** — survives reflow temperatures
+## Design
 
-## Specifications
+- **Two diagonal pins**, pushed through loosely. Nothing is soldered, so nothing can melt and move in the oven
+- **Guided at the corners only:** along the solder pads the slots are wider, so the jig does not touch the solder paste
+- **Point-symmetric:** the jig fits either way round
+- **Open window** in the middle for other parts
 
 | Parameter | Value |
-|-----------|-------|
-| Dowel pin diameter | 1.5mm or 2.0mm stainless steel (testing both) |
-| Jig hole (press-fit) | pin diameter − 0.05mm |
-| Carrier hole (clearance) | pin diameter + 0.05mm NPTH |
-| Jig PCB thickness | 1.0mm |
-| Placement accuracy | ±0.075mm |
-| Target connector | DF40C-100DS-0.4V (0.4mm pitch) |
+|---|---|
+| Connector | DF40C-100DS-0.4V, 33.92 mm apart |
+| Pins | 1.5 mm stainless steel |
+| Holes in the carrier board | 1.6 mm, unplated |
+| Position of the holes, from the middle between the connectors | (+12.5, -21.0) and (-12.5, +21.0) mm, Y down |
+| Thickness of the jig | 1.0 mm |
 
-### Pin diameter selection
+The first draft has three variants, because the connector body (3.38 mm +/- 0.2) and milled slots vary:
 
-1.0mm was considered but rejected — too fragile and difficult to handle.
-Ordered both 1.5mm and 2.0mm pins to evaluate:
+| Slot width | Pin hole in the jig |
+|---|---|
+| 3.48 mm | 1.45 mm |
+| 3.58 mm | 1.50 mm |
+| 3.68 mm | 1.55 mm |
 
-- **1.5mm**: smaller holes, less routing disruption on carrier, still rigid enough
-- **2.0mm**: very robust, easy to handle, but larger holes may conflict with traces
+## Carrier boards
 
-Final choice depends on available space near DF40C connector pads on the Granit carrier board.
+Compute module carrier boards have the connectors at the same place. The jig was compared with the layout of these two:
+
+![Jig on both boards](docs/jig-on-boards.png)
+
+- [Open Pedalboard main board](https://github.com/pedalboard/pedalboard-hw/issues/31): the holes are planned for the next version
+- [Granit](https://github.com/laenzlinger/granit): the place for the holes is free, they are not added yet
+
+## Build
+
+All sizes are at the top of `hardware/jig.py`. The script generates the KiCad board.
+
+```
+make build    # generate hardware/df40c-jig.kicad_pcb
+make test     # KiCad design rules
+make gerber   # manufacturing files in out/
+```
 
 ## Status
 
-🚧 **Work in progress** — concept validated, PCB design pending.
+**First draft, not ordered or tested yet.**
+
+- [ ] Measure the pins and the width of a real connector, then adjust the variants
+- [ ] Order the jig. The three variants are separate pieces in one file
+- [ ] Try it on a carrier board with the holes
 
 ## Related
 
